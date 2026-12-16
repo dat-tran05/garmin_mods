@@ -30,4 +30,4 @@ The release command produces `bin/GildedPond-release.prg`. To sideload, copy tha
 
 The dial uses a fixed background, one pair of small side images at a time, and four bitmap fonts. The PNG and BMFont assets are ready to compile. The two koi, marbled pond and flowers came from the original AI-assisted design study.
 
-The tests cover step thresholds, missing data, time formatting, temperature conversion and thousands separators. For visual checks use the simulator's activity monitor and low-power controls. On the watch check wrist wake, midnight rollover, sensor freshness, weather sync, battery drain and long values such as a three-digit pulse.
+The tests cover step thresholds, missing data, time formatting, temperature conversion thousands separators and the dimensions of all 19 dial images. For visual checks use the simulator's activity monitor and low-power controls. On the watch check wrist wake, midnight rollover, sensor freshness, weather sync, battery drain and long values such as a three-digit pulse.

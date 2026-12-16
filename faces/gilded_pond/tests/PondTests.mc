@@ -40,3 +40,24 @@ function metricFormat(logger as Test.Logger) as Boolean {
     Test.assertEqual("100°", Pond.temperature(37.8, true));
     return true;
 }
+
+// Exercise the resource compiler and every pair of tiles on the target device.
+(:test)
+function artworkDimensions(logger as Test.Logger) as Boolean {
+    var left = LilyTiles.WEST;
+    var right = LilyTiles.EAST;
+    Test.assertEqual(Pond.stage(12500, 10000) + 1, left.size());
+    Test.assertEqual(left.size(), right.size());
+    var bg = Toybox.WatchUi.loadResource(Rez.Drawables.Pond) as Toybox.Graphics.BitmapType;
+    Test.assertEqual(416, bg.getWidth());
+    Test.assertEqual(416, bg.getHeight());
+    for (var i = 0; i < left.size(); i++) {
+        var w = Toybox.WatchUi.loadResource(left[i]) as Toybox.Graphics.BitmapType;
+        var e = Toybox.WatchUi.loadResource(right[i]) as Toybox.Graphics.BitmapType;
+        Test.assertEqual(114, w.getWidth());
+        Test.assertEqual(148, w.getHeight());
+        Test.assertEqual(112, e.getWidth());
+        Test.assertEqual(122, e.getHeight());
+    }
+    return true;
+}

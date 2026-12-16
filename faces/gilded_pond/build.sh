@@ -18,7 +18,7 @@ fi
 
 mkdir -p bin
 mode="${1:-release}"
-flags=(-d fr265 -y "$key" -l 2 -w)
+flags=(-d fr265 -y "$key" -l 3 -w)
 case "$mode" in
     release) flags+=(-f monkey.jungle -r -O 2) ;;
     sim) flags+=(-f monkey.jungle) ;;
@@ -30,10 +30,21 @@ monkeyc "${flags[@]}" -o "$prg"
 if [[ "$mode" == release ]]; then
     echo "Device build: $prg"
 else
-    connectiq
+    args=("$prg" fr265)
+    if [[ "$mode" == test ]]; then args+=(-t); fi
+    # On a cold launch the simulator window may open before it accepts builds.
+    log="bin/$mode.log"
+    for attempt in 1 2; do
+        connectiq
+        status=0
+        monkeydo "${args[@]}" 2>&1 | tee "$log" || status=$?
+        if ! grep -q 'Unable to connect to simulator' "$log"; then break; fi
+        if [[ "$attempt" == 2 ]]; then exit 1; fi
+    done
     if [[ "$mode" == test ]]; then
-        monkeydo "$prg" fr265 -t
+        # Some Mac SDKs return 1 on success. Require the test runner's verdict.
+        grep -Eq '^PASSED \(passed=[1-9][0-9]*, failed=0, errors=0\)' "$log"
     else
-        monkeydo "$prg" fr265
+        exit "$status"
     fi
 fi

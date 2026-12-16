@@ -5,14 +5,17 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-class PondView extends WatchUi.WatchFace {
-    private const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-    private const WEST = [Rez.Drawables.West0, Rez.Drawables.West1, Rez.Drawables.West2,
+module LilyTiles {
+    const WEST = [Rez.Drawables.West0, Rez.Drawables.West1, Rez.Drawables.West2,
         Rez.Drawables.West3, Rez.Drawables.West4, Rez.Drawables.West5,
         Rez.Drawables.West6, Rez.Drawables.West7, Rez.Drawables.West8];
-    private const EAST = [Rez.Drawables.East0, Rez.Drawables.East1, Rez.Drawables.East2,
+    const EAST = [Rez.Drawables.East0, Rez.Drawables.East1, Rez.Drawables.East2,
         Rez.Drawables.East3, Rez.Drawables.East4, Rez.Drawables.East5,
         Rez.Drawables.East6, Rez.Drawables.East7, Rez.Drawables.East8];
+}
+
+class PondView extends WatchUi.WatchFace {
+    private const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
     private const IVORY = 0xFFF8ED;
     private const CENTER = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
@@ -30,8 +33,8 @@ class PondView extends WatchUi.WatchFace {
     function initialize() {
         WatchFace.initialize();
         pond = WatchUi.loadResource(Rez.Drawables.Pond) as Graphics.BitmapType;
-        west = WatchUi.loadResource(WEST[0]) as Graphics.BitmapType;
-        east = WatchUi.loadResource(EAST[0]) as Graphics.BitmapType;
+        west = WatchUi.loadResource(LilyTiles.WEST[0]) as Graphics.BitmapType;
+        east = WatchUi.loadResource(LilyTiles.EAST[0]) as Graphics.BitmapType;
         digits = WatchUi.loadResource(Rez.Fonts.TimeDigits) as Graphics.FontType;
         calendar = WatchUi.loadResource(Rez.Fonts.Calendar) as Graphics.FontType;
         metrics = WatchUi.loadResource(Rez.Fonts.Metrics) as Graphics.FontType;
@@ -53,8 +56,8 @@ class PondView extends WatchUi.WatchFace {
         var current = readings.stage;
         readings.refresh(now);
         if (current != readings.stage) {
-            west = WatchUi.loadResource(WEST[readings.stage]) as Graphics.BitmapType;
-            east = WatchUi.loadResource(EAST[readings.stage]) as Graphics.BitmapType;
+            west = WatchUi.loadResource(LilyTiles.WEST[readings.stage]) as Graphics.BitmapType;
+            east = WatchUi.loadResource(LilyTiles.EAST[readings.stage]) as Graphics.BitmapType;
         }
     }
 
