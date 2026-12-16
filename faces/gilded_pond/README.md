@@ -1,22 +1,20 @@
 # Gilded Pond
 
-A digital watch face for the 416 × 416 Garmin Forerunner 265 (`fr265`). The image in the repository root is a design preview with example readings.
+A digital watch face for the 416 × 416 Garmin Forerunner 265 (`fr265`). The [preview](preview.png) uses sample readings. This face has run on a physical Forerunner 265.
 
 ## Build
 
-Install [Garmin Connect IQ](https://developer.garmin.com/connect-iq/sdk/), choose an active SDK in SDK Manager, and install **Forerunner 265** under Devices. Use Java 21 and the [Monkey C extension](https://marketplace.visualstudio.com/items?itemName=garmin.monkey-c) for VS Code. To work in the extension, open this directory as the project.
+Complete the [one-time setup](../../README.md#set-up-once) with the Forerunner 265 profile. From the repository root run
 
-If you do not already have a developer key, use **Monkey C → Generate a Developer Key**. Keep the private DER file outside the repository. The script defaults to `$HOME/Library/Application Support/Garmin/ConnectIQ/developer_key.der` on macOS. Override with `CIQ_KEY` for a different location. Set `CIQ_SDK` to the SDK directory if you do not use the macOS SDK Manager default.
-
-From this directory run
-
-```sh
+```bash
+cd faces/gilded_pond
 ./build.sh test
 ./build.sh sim
-./build.sh release
 ```
 
-The release command produces `bin/GildedPond-release.prg`. To sideload, copy that file to `GARMIN/APPS` over USB, then disconnect and select **Gilded Pond** on the watch. Use an MTP file transfer client on macOS. Close Garmin Express first if it is holding the USB connection.
+Stop the simulator app with **File → Kill App**, then run `./build.sh release` to produce `bin/GildedPond-release.prg`. Follow the [USB installation instructions](../../README.md#install-on-a-watch).
+
+For an independent design use the [starter generator](../../README.md#make-your-first-face). Copying this folder preserves the same application ID and the [excluded assets](ASSETS.md).
 
 ## Behavior
 
@@ -30,4 +28,17 @@ The release command produces `bin/GildedPond-release.prg`. To sideload, copy tha
 
 The dial uses a fixed background, one pair of small side images at a time, and four bitmap fonts. The PNG and BMFont assets are ready to compile. The two koi, marbled pond and flowers came from the original AI-assisted design study.
 
-The tests cover step thresholds, missing data, time formatting, temperature conversion thousands separators and the dimensions of all 19 dial images. For visual checks use the simulator's activity monitor and low-power controls. On the watch check wrist wake, midnight rollover, sensor freshness, weather sync, battery drain and long values such as a three-digit pulse.
+The tests cover step thresholds, missing data, time formatting, temperature conversion, thousands separators and the dimensions of all 19 dial images. For visual checks use the simulator's activity monitor and low-power controls. On the watch check wrist wake, midnight rollover, sensor freshness, weather sync, battery drain and long values such as a three-digit pulse.
+
+## How the dial fits together
+
+| Component | Source |
+| --- | --- |
+| Step thresholds and number formatting | [Pond.mc](source/Pond.mc) |
+| Weather, activity and sensor samples | [Readings.mc](source/Readings.mc) |
+| On-screen positions, fonts, sleep and wake | [PondView.mc](source/PondView.mc) |
+| Threshold and artwork checks | [PondTests.mc](tests/PondTests.mc) |
+
+The 416 × 416 `Pond.png` includes the koi, hour markers, colon and metric icons. The left tiles (`West0` to `West8`) are 114 × 148 at (0, 147). The right tiles (`East0` to `East8`) are 112 × 122 at (304, 166). The tiles include their own background pixels, so changing the pond requires matching the edges of all 18 tiles. Changing the step thresholds only requires editing `Pond.stage()` and its boundary tests.
+
+To preview full bloom, set today's steps and goal to the same positive number in the simulator. Switch to always-on mode and back to force a refresh.

@@ -12,3 +12,8 @@ gen/
 *.iq
 *.mir
 *.log
+__pycache__/
+*.p8
+*.pfx
+*.jks
+*.keystore

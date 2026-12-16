@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="1">
+    <iq:application id="__APP_ID__" entry="FaceApp" type="watchface" minApiLevel="4.2.0"
+                    name="@Strings.AppName" launcherIcon="@Drawables.LauncherIcon">
+        <iq:products>
+            <iq:product id="__DEVICE__"/>
+        </iq:products>
+        <iq:permissions/>
+        <iq:languages><iq:language>eng</iq:language></iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
