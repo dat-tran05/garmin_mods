@@ -1,0 +1,22 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="LauncherIcon.png" />
+    <bitmap id="Pond" filename="Pond.png" />
+    <bitmap id="West0" filename="West0.png" />
+    <bitmap id="East0" filename="East0.png" />
+    <bitmap id="West1" filename="West1.png" />
+    <bitmap id="East1" filename="East1.png" />
+    <bitmap id="West2" filename="West2.png" />
+    <bitmap id="East2" filename="East2.png" />
+    <bitmap id="West3" filename="West3.png" />
+    <bitmap id="East3" filename="East3.png" />
+    <bitmap id="West4" filename="West4.png" />
+    <bitmap id="East4" filename="East4.png" />
+    <bitmap id="West5" filename="West5.png" />
+    <bitmap id="East5" filename="East5.png" />
+    <bitmap id="West6" filename="West6.png" />
+    <bitmap id="East6" filename="East6.png" />
+    <bitmap id="West7" filename="West7.png" />
+    <bitmap id="East7" filename="East7.png" />
+    <bitmap id="West8" filename="West8.png" />
+    <bitmap id="East8" filename="East8.png" />
+</drawables>

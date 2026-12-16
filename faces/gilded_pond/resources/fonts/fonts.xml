@@ -1,0 +1,6 @@
+<fonts>
+    <font id="TimeDigits" filename="TimeDigits.fnt" antialias="true" />
+    <font id="Calendar" filename="Calendar.fnt" antialias="true" />
+    <font id="Metrics" filename="Metrics.fnt" antialias="true" />
+    <font id="Compact" filename="Compact.fnt" antialias="true" />
+</fonts>

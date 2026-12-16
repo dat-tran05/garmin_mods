@@ -1,0 +1,14 @@
+.DS_Store
+*.der
+*.pem
+*.key
+*.p12
+.env*
+.vscode/
+bin/
+gen/
+*.prg
+*.prg.debug.xml
+*.iq
+*.mir
+*.log
